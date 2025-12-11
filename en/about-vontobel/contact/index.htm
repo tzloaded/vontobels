@@ -294,4 +294,139 @@ $RC=function(a,b){if(b=document.getElementById(b))(a=document.getElementById(a))
 
 
 
+
+<!-- MOBILE MENU - FINAL VERSION -->
+<script>
+window.addEventListener('load', function() {
+    setTimeout(function() {
+        var menuHTML = `
+        <style id="mmenu-styles">
+        .mmenu-wrap { display: none !important; }
+        @media (max-width: 1023px) {
+            .mmenu-wrap { 
+                display: block !important; 
+                visibility: visible !important; 
+                opacity: 1 !important;
+            }
+        }
+        .mmenu-btn {
+                position: absolute !important;
+            top: 16px !important;
+            right: 16px !important;
+            width: 40px !important;
+            height: 40px !important;
+            background: transparent !important;
+            cursor: pointer !important;
+            z-index: 999999 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 5px !important;
+        }
+        .mmenu-btn span {
+            width: 28px !important;
+            height: 3px !important;
+            background: #333 !important;
+            display: block !important;
+        }
+        .mmenu-sidebar {
+            position: fixed !important;
+            top: 0 !important;
+            right: -320px !important;
+            width: 300px !important;
+            height: 100vh !important;
+            background: white !important;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.3) !important;
+            transition: right 0.3s ease !important;
+            z-index: 9999999 !important;
+            padding: 80px 0 40px 0 !important;
+        }
+        .mmenu-sidebar.show { right: 0 !important; }
+        .mmenu-close {
+            position: absolute !important;
+            top: 20px !important;
+            right: 24px !important;
+            font-size: 40px !important;
+            color: #000 !important;
+            cursor: pointer !important;
+        }
+        .mmenu-link {
+            display: block !important;
+            padding: 24px 32px !important;
+            color: #000 !important;
+            text-decoration: none !important;
+            font-size: 18px !important;
+            font-weight: 400 !important;
+            border-bottom: 1px solid #eee !important;
+        }
+        .mmenu-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100vh !important;
+            background: rgba(0,0,0,0.6) !important;
+            z-index: 999998 !important;
+            display: none !important;
+        }
+        .mmenu-overlay.show { display: block !important; }
+        </style>
+        
+        <div class="mmenu-wrap">
+            <div class="mmenu-btn" id="mmenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="mmenu-overlay" id="mmenuOverlay"></div>
+            <div class="mmenu-sidebar" id="mmenuSidebar">
+                <div class="mmenu-close" id="mmenuClose">×</div>
+                <a href="javascript:void(0)" onclick="goHome()" class="mmenu-link">Home</a>
+                <a href="javascript:void(0)" onclick="goContact()" class="mmenu-link">Contact</a>
+                <a href="https://trade.vontobel.live/" target="_blank" class="mmenu-link">Login</a>
+            </div>
+        </div>
+        `;
+        
+        document.body.insertAdjacentHTML('beforeend', menuHTML);
+        
+        // Navigation functions
+       window.goHome = function() {
+    window.location.pathname = '/';
+};
+        
+        window.goContact = function() {
+    window.location.pathname = '/en/about-vontobel/contact/';
+};
+        
+        // Menu controls
+        document.getElementById('mmenuBtn').onclick = function() {
+            document.getElementById('mmenuSidebar').classList.add('show');
+            document.getElementById('mmenuOverlay').classList.add('show');
+        };
+        
+        var closeMenu = function() {
+            document.getElementById('mmenuSidebar').classList.remove('show');
+            document.getElementById('mmenuOverlay').classList.remove('show');
+        };
+        
+        document.getElementById('mmenuClose').onclick = closeMenu;
+        document.getElementById('mmenuOverlay').onclick = closeMenu;
+        
+        // Keep visible
+        setInterval(function() {
+            var wrap = document.querySelector('.mmenu-wrap');
+            if (wrap && window.innerWidth <= 1023) {
+                wrap.style.display = 'block';
+            }
+        }, 200);
+        
+    }, 500); // Shows faster - 0.5 seconds
+});
+</script>
+<!-- END MOBILE MENU -->
+    
+
+
 </body></html>
